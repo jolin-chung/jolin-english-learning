@@ -1,0 +1,17 @@
+# Jolin's English 英文學習網站
+
+給國小學生用的互動式英文網站，每個主題都可以邊聽邊複習。
+
+| 課 | 主題 | 資料夾 | 內容 |
+|---|---|---|---|
+| 1 | School English 學校裡有什麼？ | `school/` | 教室、操場單字；What do you need? I need… |
+| 2 | Jobs English 職業大集合 | `jobs/` | 9 個職業單字、3 個小遊戲；Who is he / she? |
+| 3 | Phonics Fun! 自然發音 | `phonics/` | 26 個字母發音、短母音拼讀、8 個小遊戲 |
+
+## 發音
+- 第 1、2 課使用瀏覽器內建的英文語音（建議用 Chrome 或 Safari）。
+- 第 3 課使用預先錄好的美式發音音檔（`phonics/audio/`）。
+- iPhone / iPad 請先關掉靜音模式。
+
+## 網站
+開啟 GitHub Pages 後，首頁是根目錄的 `index.html`，可以連到三個主題。
