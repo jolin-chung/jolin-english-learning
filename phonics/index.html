@@ -185,7 +185,7 @@ footer{margin-top:30px;text-align:center;font-size:15px;color:#5b6b5e}
     <div class="box">
       <div class="intro">
         <div class="nm"><b>字母名字 Letter Name</b><p>唱 ABC 歌時念的：A /eɪ/</p><button class="btn blue sm" data-play="n_a">🔊 A 的名字</button></div>
-        <div class="sd"><b>字母聲音 Letter Sound</b><p>在單字裡念的：A 念 /æ/，像 apple</p><button class="btn sm" data-play="s_a,s_a,w_apple">🔊 A 的聲音</button></div>
+        <div class="sd"><b>字母聲音 Letter Sound</b><p>在單字裡念的：A 念 /æ/，像 apple</p><button class="btn sm" data-play="s_a,w_apple">🔊 A 的聲音</button></div>
       </div>
     </div>
     <div class="box">
@@ -256,15 +256,14 @@ try{ player.preservesPitch = true; player.mozPreservesPitch = true; player.webki
 let rate = 0.95, seq = 0;
 const blobs = {};
 const sleep = ms => new Promise(r=>setTimeout(r,ms));
-function srcFor(n){ return blobs[n] || ('audio/'+n+'.mp3'); }
-// load all clips from one pack file (keeps the repo under GitHub's 100-file upload limit)
+function srcFor(n){ return blobs[n] || ''; }
+// all clips are packed in one file (audio-pack.json)
 const audioReady = (async()=>{
   try{
-    const r = await fetch('audio-pack.json'); const pack = await r.json();
+    const pack = await (await fetch('audio-pack.json')).json();
     for(const [n,b64] of Object.entries(pack)){
-      const bin = atob(b64), u8 = new Uint8Array(bin.length);
-      for(let i=0;i<bin.length;i++) u8[i]=bin.charCodeAt(i);
-      blobs[n] = URL.createObjectURL(new Blob([u8],{type:'audio/mpeg'}));
+      const bin=atob(b64), u8=new Uint8Array(bin.length); for(let i=0;i<bin.length;i++) u8[i]=bin.charCodeAt(i);
+      blobs[n]=URL.createObjectURL(new Blob([u8],{type:'audio/mpeg'}));
     }
   }catch(e){}
 })();
@@ -310,7 +309,7 @@ async function play(list, gap=180){
 function stopAll(){ seq++; player.pause(); }
 
 document.querySelectorAll('[data-rate]').forEach(b=>b.onclick=()=>{
-  rate=+b.dataset.rate; document.querySelectorAll('[data-rate]').forEach(x=>x.classList.toggle('on',x===b)); play(['s_a','w_apple']);
+  rate=+b.dataset.rate; document.querySelectorAll('[data-rate]').forEach(x=>x.classList.toggle('on',x===b)); play(['one_a','w_apple']);
 });
 document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>document.getElementById(b.dataset.go).scrollIntoView({behavior:'smooth'}));
 document.querySelectorAll('[data-play]').forEach(b=>b.onclick=()=>play(b.dataset.play.split(',')));
@@ -346,11 +345,11 @@ function showDetail(l){
       <div class="kws">${x.kw.map(([w,e])=>`<button class="kw" data-w="${w}">${emo(e)}<span>${hlWord(w,l)}</span></button>`).join('')}</div>
     </div>`;
 }
-function letterSeq(l){ const x=L[l]; return ['n_'+l,'p_says','s_'+l,'s_'+l, ...x.kw.map(([w])=>'w_'+w)]; }
+function letterSeq(l){ const x=L[l]; return ['c_'+l, ...x.kw.slice(1).map(([w])=>'w_'+w)]; }
 detail.addEventListener('click', e=>{
   const b = e.target.closest('button'); if(!b) return;
-  if(b.dataset.w){ detail.querySelectorAll('.kw').forEach(k=>k.classList.remove('on')); void b.offsetWidth; b.classList.add('on'); play(['s_'+curL,'w_'+b.dataset.w]); return; }
-  ({name:()=>play(['n_'+curL]), sound:()=>play(['s_'+curL,350,'s_'+curL]), all:()=>play(letterSeq(curL))})[b.dataset.a]();
+  if(b.dataset.w){ detail.querySelectorAll('.kw').forEach(k=>k.classList.remove('on')); void b.offsetWidth; b.classList.add('on'); play(['one_'+curL,'w_'+b.dataset.w]); return; }
+  ({name:()=>play(['n_'+curL]), sound:()=>play(['s_'+curL]), all:()=>play(letterSeq(curL))})[b.dataset.a]();
 });
 lgrid.addEventListener('click', e=>{ const b=e.target.closest('.lt'); if(!b) return; showDetail(b.dataset.l); play(letterSeq(b.dataset.l));
   const r=detail.getBoundingClientRect(); if(r.top<0||r.bottom>innerHeight) detail.scrollIntoView({behavior:'smooth',block:'center'}); });
@@ -358,7 +357,7 @@ showDetail('a');
 document.getElementById('chant').onclick = async ()=>{
   const st = document.getElementById('stopChant'), ch=document.getElementById('chant');
   st.style.display=''; ch.style.display='none';
-  const steps = LETTERS.flatMap(x=>[()=>{showDetail(x.l); lgrid.querySelector(`[data-l="${x.l}"]`).scrollIntoView({block:'nearest',behavior:'smooth'});}, 'n_'+x.l, 's_'+x.l, 's_'+x.l, 'w_'+x.kw[0][0], 250]);
+  const steps = LETTERS.flatMap(x=>[()=>{showDetail(x.l); lgrid.querySelector(`[data-l="${x.l}"]`).scrollIntoView({block:'nearest',behavior:'smooth'});}, 'c_'+x.l, 300]);
   await play(steps);
   st.style.display='none'; ch.style.display='';
 };
@@ -373,7 +372,7 @@ function showV(v){
   document.getElementById('vhead').innerHTML = `<div class="bigL" style="--c:${VCOL[v]}">${v}</div>
     <div><div class="ipa" style="font-size:24px">短母音 short ${v} ${L[v].ipa}</div><div class="tip">👄 ${VTIP[v]}</div>
     <div class="row" style="margin-top:2px"><button class="btn sm" id="vSound">🔊 聽 ${L[v].ipa}</button><button class="btn green sm" id="vAll">▶ 全部單字念一遍</button></div></div>`;
-  document.getElementById('vSound').onclick=()=>play(['s_'+v,350,'s_'+v]);
+  document.getElementById('vSound').onclick=()=>play(['s_'+v]);
   document.getElementById('vAll').onclick=()=>play(VOWELS[v].flatMap(([w])=>[()=>markW(w),'w_'+w,200]).concat([()=>markW(null)]));
   document.getElementById('wgrid').innerHTML = VOWELS[v].map(([w,e])=>`<button class="wc" data-w="${w}">${emo(e)}<div class="w">${w[0]}<i>${w[1]}</i>${w.slice(2)}</div></button>`).join('');
   setBlend(VOWELS[v][0][0]);
@@ -387,11 +386,11 @@ function setBlend(w){
   document.getElementById('bres').innerHTML = '';
   document.getElementById('barrow').style.width='0';
 }
-document.getElementById('btiles').addEventListener('click',e=>{ const b=e.target.closest('.bt'); if(!b) return; litTile(+b.dataset.i); play(['s_'+bword[+b.dataset.i]]).then(()=>litTile(-1)); });
+document.getElementById('btiles').addEventListener('click',e=>{ const b=e.target.closest('.bt'); if(!b) return; litTile(+b.dataset.i); play(['one_'+bword[+b.dataset.i]]).then(()=>litTile(-1)); });
 function litTile(i){ document.querySelectorAll('#btiles .bt').forEach((b,k)=>b.classList.toggle('on',k===i)); if(i>=0) document.getElementById('barrow').style.width = ((i+1)/bword.length*100)+'%'; }
 function blend(){
   const w=bword; document.getElementById('bres').innerHTML='';
-  const steps = w.split('').flatMap((ch,i)=>[()=>litTile(i),'s_'+ch]);
+  const steps = w.split('').flatMap((ch,i)=>[()=>litTile(i),'one_'+ch]);
   play([...steps, ()=>litTile(-1), 200, ()=>{ document.getElementById('barrow').style.width='100%'; document.getElementById('bres').innerHTML = `${emo(EMO[w])}<span>${w}</span>`; }, 'w_'+w, 300, 'w_'+w], 260);
 }
 document.getElementById('blendBtn').onclick = blend;
@@ -448,9 +447,9 @@ function qSound(){
   const ans = newAns(LETTERS.map(x=>x.l)); G.ans=ans;
   stage.innerHTML = head()+`<div class="center"><p class="big-q">聽聲音，這是哪個字母？</p><button class="btn blue" id="rep">🔊 再聽一次</button></div>
     <div class="opts" style="margin-top:14px">${letterOpts(ans,4).map(l=>`<button class="opt" data-l="${l}">${l.toUpperCase()}${l}<span class="lab"></span></button>`).join('')}</div>`;
-  const say=()=>play(['s_'+ans,350,'s_'+ans]); document.getElementById('rep').onclick=say; say();
+  const say=()=>play(['s_'+ans]); document.getElementById('rep').onclick=say; say();
   stage.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{ if(G.lock) return; const l=b.dataset.l;
-    if(l===ans) right(b,['s_'+l,'w_'+L[l].kw[0][0]]); else wrong(b,['s_'+l]); });
+    if(l===ans) right(b,['one_'+l,'w_'+L[l].kw[0][0]]); else wrong(b,['one_'+l]); });
 }
 /* 2 bubbles */
 function qBubble(){
@@ -459,10 +458,10 @@ function qBubble(){
   const pos = shuffle([[6,8],[38,6],[70,10],[10,52],[42,56],[74,50]]);
   stage.innerHTML = head()+`<div class="center"><p class="big-q" style="margin-bottom:8px">聽聲音，戳破對的泡泡！ <button class="btn blue sm" id="rep">🔊 再聽</button></p></div>
     <div class="pond">${ls.map((l,i)=>`<button class="bub" data-l="${l}" style="left:${pos[i][0]}%;top:${pos[i][1]+10}%;--c:${L[l].c};--d:${1.6+Math.random()*1.4}s">${l}</button>`).join('')}</div>`;
-  const say=()=>play(['s_'+ans,350,'s_'+ans]); document.getElementById('rep').onclick=say; say();
+  const say=()=>play(['s_'+ans]); document.getElementById('rep').onclick=say; say();
   stage.querySelectorAll('.bub').forEach(b=>b.onclick=()=>{ if(G.lock) return; const l=b.dataset.l;
-    if(l===ans){ b.classList.add('popped'); right(null,['s_'+l,'w_'+L[l].kw[0][0]]); }
-    else { G.tried=true; b.classList.remove('no'); void b.offsetWidth; b.classList.add('no'); play(['s_'+l,'p_try']); } });
+    if(l===ans){ b.classList.add('popped'); right(null,['one_'+l,'w_'+L[l].kw[0][0]]); }
+    else { G.tried=true; b.classList.remove('no'); void b.offsetWidth; b.classList.add('no'); play(['one_'+l,'p_try']); } });
 }
 /* 3 first sound */
 function qFirst(){
@@ -472,7 +471,7 @@ function qFirst(){
     <div class="opts three">${letterOpts(a.l,3).map(l=>`<button class="opt" data-l="${l}">${l}</button>`).join('')}</div>`;
   const say=()=>play(['w_'+a.w]); document.getElementById('rep').onclick=say; say();
   stage.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{ if(G.lock) return; const l=b.dataset.l;
-    if(l===a.l){ stage.querySelector('.big-q').firstChild.textContent = a.w+'　'; right(b,['s_'+l,'w_'+a.w]); } else wrong(b,['s_'+l]); });
+    if(l===a.l){ stage.querySelector('.big-q').firstChild.textContent = a.w+'　'; right(b,['one_'+l,'w_'+a.w]); } else wrong(b,['one_'+l]); });
 }
 /* 4 memory */
 function memoryGame(){
@@ -486,11 +485,11 @@ function memoryGame(){
   stage.querySelectorAll('.mcard').forEach(b=>b.onclick=()=>{
     if(G.lock||b.classList.contains('flip')) return;
     b.classList.add('flip'); const x=L[b.dataset.l];
-    play([b.dataset.t==='L'?'s_'+x.l:'w_'+x.kw[0][0]]);
+    play([b.dataset.t==='L'?'one_'+x.l:'w_'+x.kw[0][0]]);
     G.open.push(b);
     if(G.open.length===2){ G.moves++; G.lock=true; const [p,q]=G.open;
       setTimeout(()=>{
-        if(p.dataset.l===q.dataset.l){ p.classList.add('done'); q.classList.add('done'); G.matched++; play(['s_'+x.l,'w_'+x.kw[0][0]]);
+        if(p.dataset.l===q.dataset.l){ p.classList.add('done'); q.classList.add('done'); G.matched++; play(['one_'+x.l,'w_'+x.kw[0][0]]);
           if(G.matched===6) setTimeout(()=>{ confetti(); play(['p_didit']);
             document.getElementById('mInfo').innerHTML=`🎉 全部配對成功！翻了 ${G.moves} 次`; },1200);
         } else { p.classList.remove('flip'); q.classList.remove('flip'); }
@@ -507,7 +506,7 @@ function qVowel(){
     <div class="opts five">${'aeiou'.split('').map(v=>`<button class="opt" data-v="${v}" style="color:${VCOL[v]}">${v}</button>`).join('')}</div>`;
   const say=()=>play(['w_'+a.w]); document.getElementById('rep').onclick=say; say();
   stage.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{ if(G.lock) return;
-    if(b.dataset.v===a.v){ stage.querySelector('.big-q').firstChild.textContent=a.w+'　'; right(b,['s_'+a.v,'w_'+a.w]); } else wrong(b,['s_'+b.dataset.v]); });
+    if(b.dataset.v===a.v){ stage.querySelector('.big-q').firstChild.textContent=a.w+'　'; right(b,['one_'+a.v,'w_'+a.w]); } else wrong(b,['one_'+b.dataset.v]); });
 }
 /* 6 listen -> picture */
 function qPicture(){
@@ -531,11 +530,11 @@ function qSpell(){
     <div class="slots">${a.w.split('').map(()=>'<div class="slot"></div>').join('')}</div>
     <div class="letters">${tiles.map(ch=>`<button class="letter" data-ch="${ch}">${ch}</button>`).join('')}</div></div>`;
   const say=()=>play(['w_'+a.w]); document.getElementById('rep').onclick=say; say();
-  document.getElementById('hint').onclick=()=>{ G.tried=true; const ch=G.word[G.pos]; play(['s_'+ch]); const b=[...stage.querySelectorAll('.letter:not(:disabled)')].find(x=>x.dataset.ch===ch); if(b){ b.style.outline='4px solid #26A69A'; setTimeout(()=>b.style.outline='',1200);} };
+  document.getElementById('hint').onclick=()=>{ G.tried=true; const ch=G.word[G.pos]; play(['one_'+ch]); const b=[...stage.querySelectorAll('.letter:not(:disabled)')].find(x=>x.dataset.ch===ch); if(b){ b.style.outline='4px solid #26A69A'; setTimeout(()=>b.style.outline='',1200);} };
   stage.querySelectorAll('.letter').forEach(b=>b.onclick=()=>{ if(G.lock) return;
     if(b.dataset.ch===G.word[G.pos]){ b.disabled=true; const s=stage.querySelectorAll('.slot')[G.pos]; s.textContent=b.dataset.ch; s.classList.add('fill'); G.pos++;
-      if(G.pos>=G.word.length) right(null, G.word.split('').map(c=>'s_'+c).concat(['w_'+G.word])); else play(['s_'+b.dataset.ch]);
-    } else { G.tried=true; b.classList.remove('no'); void b.offsetWidth; b.classList.add('no'); play(['s_'+b.dataset.ch]); } });
+      if(G.pos>=G.word.length) right(null, G.word.split('').map(c=>'one_'+c).concat(['w_'+G.word])); else play(['one_'+b.dataset.ch]);
+    } else { G.tried=true; b.classList.remove('no'); void b.offsetWidth; b.classList.add('no'); play(['one_'+b.dataset.ch]); } });
 }
 /* 8 rhyme */
 const RIMES = {}; CVC.forEach(x=>{ (RIMES[x.w.slice(1)] ||= []).push(x); });
