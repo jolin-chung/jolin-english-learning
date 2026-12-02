@@ -2,6 +2,8 @@
 
 給國小學生用的互動式英文網站，每個主題都可以邊聽邊複習。
 
+網站：https://jolin-chung.github.io/jolin-english-learning/
+
 | 課 | 主題 | 資料夾 | 內容 |
 |---|---|---|---|
 | 1 | School English 學校裡有什麼？ | `school/` | 教室、操場單字；What do you need? I need… |
@@ -10,8 +12,5 @@
 
 ## 發音
 - 第 1、2 課使用瀏覽器內建的英文語音（建議用 Chrome 或 Safari）。
-- 第 3 課使用預先錄好的美式發音音檔（`phonics/audio/`）。
+- 第 3 課使用預先錄好的美式發音音檔（打包在 `phonics/audio-pack.json`）。
 - iPhone / iPad 請先關掉靜音模式。
-
-## 網站
-開啟 GitHub Pages 後，首頁是根目錄的 `index.html`，可以連到三個主題。
