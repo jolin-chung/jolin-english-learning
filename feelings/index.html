@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Feelings 情緒</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#2B1D1A;--paper:#FFF7E8;--red:#FF3B2F;--yellow:#FFC400;--blue:#2F80FF;--green:#00B856;--orange:#FF8A00;--purple:#9B5CFF;--pink:#FF4FA3;
+  --font:"Baloo 2","PingFang TC","Microsoft JhengHei","Noto Sans TC",system-ui,sans-serif;--title:"Bebas Neue",Impact,"Arial Narrow",sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--font);color:var(--ink);background:var(--paper);line-height:1.4}
+button{font-family:inherit;color:inherit;cursor:pointer;border:none;-webkit-tap-highlight-color:transparent}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px 60px}
+header{background:var(--red);border-bottom:5px solid var(--ink);padding:18px 16px 14px;text-align:center;position:relative;overflow:hidden}
+header h1{margin:0;font-family:var(--title);font-size:clamp(56px,11vw,110px);line-height:.95;letter-spacing:2px;color:#fff;text-shadow:4px 4px 0 var(--ink)}
+header p{margin:6px 0 0;font-size:clamp(16px,3vw,21px);font-weight:800;color:#fff}
+.hfaces{display:flex;justify-content:center;gap:8px;margin-top:10px}
+.hfaces .art{width:64px;height:64px;border:3px solid var(--ink);border-radius:50%}
+.bar{position:sticky;top:0;z-index:20;background:var(--paper);display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:9px 8px;border-bottom:3px solid var(--ink)}
+.pill{background:#fff;border:2.5px solid var(--ink);border-radius:999px;padding:3px 14px;font-size:16px;font-weight:800;box-shadow:3px 3px 0 var(--ink)}
+.pill:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.part{margin-top:34px}
+.part-title{display:flex;align-items:center;gap:12px;margin:0 0 4px;flex-wrap:wrap}
+.badge{color:#fff;font-family:var(--title);font-size:26px;letter-spacing:1px;border:3px solid var(--ink);border-radius:12px;padding:0 12px;box-shadow:3px 3px 0 var(--ink);line-height:1.3}
+.part-title h2{margin:0;font-family:var(--title);font-size:clamp(34px,6vw,52px);letter-spacing:1px;line-height:1}
+.sub{margin:4px 0 14px;font-size:17px;font-weight:600}
+.box{background:#fff;border:3px solid var(--ink);border-radius:22px;padding:16px;box-shadow:6px 6px 0 var(--ink);margin-bottom:24px}
+.box h3{margin:0 0 4px;font-size:22px;font-weight:800}
+.hint{margin:0 0 12px;color:#5b4a44;font-size:16px}
+.btn{background:var(--yellow);border:3px solid var(--ink);border-radius:14px;padding:6px 18px;font-size:18px;font-weight:800;box-shadow:4px 4px 0 var(--ink)}
+.btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
+.btn.blue{background:var(--blue);color:#fff}.btn.green{background:var(--green);color:#fff}.btn.pink{background:var(--pink);color:#fff}.btn.red{background:var(--red);color:#fff}
+.btn.sm{font-size:16px;padding:4px 12px}
+.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:14px}
+.center{text-align:center}
+.art{display:block;width:100%;height:auto}
+@keyframes wiggle{0%,100%{transform:rotate(0)}25%{transform:rotate(-4deg) scale(1.04)}75%{transform:rotate(4deg) scale(1.04)}}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-8px)}40%{transform:translateX(8px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
+
+/* word cards */
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:#fff;border:3px solid var(--ink);border-radius:18px;overflow:hidden;box-shadow:5px 5px 0 var(--ink);cursor:pointer;text-align:center}
+.card .art{border-bottom:3px solid var(--ink)}
+.card.wig .art{animation:wiggle .6s}
+.card .en{font-family:var(--title);font-size:44px;letter-spacing:1px;line-height:1;margin-top:8px}
+.card .zh{font-size:20px;font-weight:800}
+.card .cue{font-size:15px;color:#5b4a44;padding:0 8px 10px}
+.hideen .card:not(.show) .en{color:transparent;background:repeating-linear-gradient(45deg,#eee 0 8px,#f7f7f7 8px 16px);border-radius:10px;margin:8px 20px 0}
+
+/* games */
+.gmenu{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px;margin-bottom:14px}
+.gm{background:var(--c);border:3px solid var(--ink);border-radius:16px;padding:8px;font-weight:800;font-size:18px;box-shadow:4px 4px 0 var(--ink);text-align:center;line-height:1.2;color:#fff}
+.gm b{font-size:30px;display:block}
+.gm small{display:block;font-weight:700;font-size:13px;opacity:.95}
+.gm.on{outline:4px solid var(--ink);outline-offset:2px}
+.stage{background:var(--paper);border:3px dashed var(--ink);border-radius:18px;padding:14px;min-height:340px}
+.game-top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:8px}
+.qno{font-weight:800;font-size:18px}
+.stars{font-size:22px;letter-spacing:2px}
+.big-q{font-size:22px;font-weight:800;margin:8px 0 12px}
+.qface{width:200px;max-width:70%;margin:0 auto;border:3px solid var(--ink);border-radius:18px;overflow:hidden;box-shadow:5px 5px 0 var(--ink)}
+.opts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;max-width:640px;margin:0 auto}
+.opts.four{grid-template-columns:repeat(4,1fr);max-width:760px}
+.opt{background:#fff;border:3px solid var(--ink);border-radius:14px;padding:8px 6px;box-shadow:4px 4px 0 var(--ink);font-family:var(--title);font-size:34px;letter-spacing:1px;line-height:1.1}
+.opt .art{border-radius:10px;border:2.5px solid var(--ink)}
+.opt.ok{background:#B8F5C9}
+.opt.no{background:#FFC2BD;animation:shake .45s}
+.bigword{font-family:var(--title);font-size:72px;letter-spacing:2px;line-height:1}
+.slots{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:12px 0 16px}
+.slot{width:44px;height:56px;border-bottom:5px solid var(--ink);font-family:var(--title);font-size:46px;display:grid;place-items:center}
+.slot.fill{color:var(--green)}
+.letters{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
+.letter{width:52px;height:56px;border-radius:12px;background:var(--yellow);border:3px solid var(--ink);font-family:var(--title);font-size:36px;box-shadow:3px 3px 0 var(--ink)}
+.letter:disabled{opacity:.2;box-shadow:none}
+.letter.no{animation:shake .4s;background:#FFC2BD}
+.memory{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:620px;margin:0 auto}
+.mcard{aspect-ratio:1/1;perspective:600px;background:none;padding:0}
+.mcard .inner{position:relative;width:100%;height:100%;transition:transform .45s;transform-style:preserve-3d}
+.mcard.flip .inner{transform:rotateY(180deg)}
+.mcard .face{position:absolute;inset:0;border-radius:14px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:grid;place-items:center;border:3px solid var(--ink);overflow:hidden}
+.mcard .back{background:var(--pink);font-family:var(--title);font-size:52px;color:#fff}
+.mcard .front{background:#fff;transform:rotateY(180deg)}
+.mcard .front .w{font-family:var(--title);font-size:clamp(22px,5vw,36px);letter-spacing:1px}
+.mcard.done .front{background:#B8F5C9}
+.result{text-align:center;padding:20px 0}
+.result .big{font-size:44px}
+
+/* part 3 */
+.rule{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.rule > div{border:3px solid var(--ink);border-radius:18px;padding:12px;text-align:center;box-shadow:4px 4px 0 var(--ink)}
+.rule .yes{background:#C9F7D6}.rule .no{background:#FFD2CC}
+.rule .art{width:150px;margin:0 auto;border:3px solid var(--ink);border-radius:14px}
+.q{font-size:clamp(22px,4vw,28px);font-weight:800;margin-top:8px}
+.a{font-size:clamp(22px,4vw,28px);font-weight:800}
+.a.y{color:#007A35}.a.n{color:#D21E12}
+.zh2{font-size:15px;color:#4b3a34;font-weight:600}
+.hl{background:var(--yellow);border-radius:6px;padding:0 5px}
+.tip{background:#FFF1B8;border:2.5px solid var(--ink);border-radius:14px;padding:8px 14px;margin-top:14px;font-size:16px;font-weight:600}
+.kids{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.kids button{width:74px;padding:0;border:3px solid var(--ink);border-radius:14px;overflow:hidden;background:none;opacity:.55}
+.kids button.on{opacity:1;box-shadow:3px 3px 0 var(--ink)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 12px}
+.chip{background:#fff;border:2.5px solid var(--ink);border-radius:999px;padding:2px 14px;font-family:var(--title);font-size:26px;letter-spacing:1px}
+.chip.on{background:var(--yellow)}
+.ask{display:grid;grid-template-columns:220px 1fr;gap:18px;align-items:center}
+.ask .art{border:3px solid var(--ink);border-radius:18px;box-shadow:5px 5px 0 var(--ink)}
+.bubble{background:#fff;border:3px solid var(--ink);border-radius:18px;padding:10px 16px;margin:6px 0;position:relative;box-shadow:3px 3px 0 var(--ink)}
+.bubble.me{background:#E3F0FF}
+.yn{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:560px;margin:0 auto}
+.yn .opt{font-family:var(--font);font-size:24px;font-weight:800}
+
+/* scene */
+.scenebox{position:relative;border:3px solid var(--ink);border-radius:18px;overflow:hidden;box-shadow:6px 6px 0 var(--ink)}
+.scene{display:block;width:100%;height:auto}
+.skid{cursor:pointer}
+.skid:hover{filter:brightness(1.06)}
+.sbub{position:absolute;transform:translate(-50%,-100%);background:#fff;border:3px solid var(--ink);border-radius:16px;padding:6px 12px;font-weight:800;font-size:17px;white-space:nowrap;box-shadow:3px 3px 0 var(--ink);pointer-events:none;opacity:0;transition:opacity .2s;text-align:center;line-height:1.25}
+.sbub.show{opacity:1}
+.sbub small{display:block;font-size:13px;font-weight:600;color:#5b4a44}
+.findmsg{font-size:20px;font-weight:800;min-height:30px}
+.confetti{position:fixed;inset:0;pointer-events:none;z-index:50;overflow:hidden}
+.confetti i{position:absolute;top:-30px;font-style:normal;font-size:26px;animation:fall 1.6s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+footer{margin-top:30px;text-align:center;font-size:15px;color:#5b4a44}
+@media (max-width:700px){
+  .pill{font-size:14px;padding:2px 10px;box-shadow:2px 2px 0 var(--ink)}.bar{gap:6px;padding:6px}
+  .cards{grid-template-columns:repeat(2,1fr)}
+  .rule,.ask{grid-template-columns:1fr}.ask .art{max-width:200px;margin:0 auto}
+  .opts.four{grid-template-columns:repeat(2,1fr)}
+  .opt{font-size:26px}.bigword{font-size:56px}
+  .hfaces .art{width:44px;height:44px}
+  .letter{width:42px;height:48px;font-size:30px}.slot{width:34px;height:46px;font-size:36px}
+}
+</style>
+</head>
+<body>
+<a href="../" style="position:fixed;left:12px;bottom:12px;z-index:60;background:#fff;color:#3b2f2f;text-decoration:none;font-weight:800;border-radius:999px;padding:6px 14px;box-shadow:0 3px 0 rgba(0,0,0,.15);border:2px solid #3b2f2f">🏠 首頁</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="artdefs"></defs></svg>
+<header>
+  <h1>FEELINGS</h1>
+  <p>情緒：How do you feel today?</p>
+  <div class="hfaces" id="hfaces"></div>
+</header>
+<div class="bar">
+  <button class="pill" data-go="part1">① 單字</button>
+  <button class="pill" data-go="part2">② 練習</button>
+  <button class="pill" data-go="part3">③ 句型</button>
+  <button class="pill" data-go="part4">④ 草地上的我們</button>
+</div>
+
+<div class="wrap">
+  <section class="part" id="part1">
+    <div class="part-title"><span class="badge" style="background:var(--orange)">PART 1</span><h2>FEELINGS 情緒單字</h2></div>
+    <p class="sub">看看每張臉的表情，記住這 6 個情緒！</p>
+    <div class="box">
+      <div class="cards" id="cards"></div>
+      <div class="row"><button class="btn blue" id="hideEn">🙈 藏起英文，考考自己</button><span class="hint" style="margin:0">藏起來後，點卡片就會出現答案</span></div>
+    </div>
+  </section>
+
+  <section class="part" id="part2">
+    <div class="part-title"><span class="badge" style="background:var(--green)">PART 2</span><h2>PRACTICE 單字練習</h2></div>
+    <p class="sub">選一個遊戲玩玩看！每一題的小朋友都會換人，要看「表情」喔！</p>
+    <div class="box"><div class="gmenu" id="gmenu"></div><div class="stage" id="stage"></div></div>
+  </section>
+
+  <section class="part" id="part3">
+    <div class="part-title"><span class="badge" style="background:var(--purple)">PART 3</span><h2>ARE YOU ___?</h2></div>
+    <p class="sub">問別人的心情：Are you ___? 回答 Yes, I am. 或 No, I'm not.</p>
+    <div class="box">
+      <h3>💡 怎麼問？怎麼答？</h3>
+      <div class="rule" id="rule"></div>
+      <div class="tip">📝 I'm = I am　·　回答「No」之後，可以再說出自己真正的心情：No, I'm not. <b>I'm sad.</b></div>
+    </div>
+    <div class="box">
+      <h3>🙋 問問看</h3>
+      <p class="hint">選一個小朋友，再選一個情緒問問他／她。</p>
+      <div class="kids" id="kids"></div>
+      <div class="chips" id="chips"></div>
+      <div class="ask"><div id="askFace"></div><div id="askTalk"></div></div>
+    </div>
+    <div class="box">
+      <h3>🎮 句型挑戰：Yes 還是 No？</h3>
+      <div class="stage" id="yn"></div>
+    </div>
+  </section>
+
+  <section class="part" id="part4">
+    <div class="part-title"><span class="badge" style="background:var(--blue)">PART 4</span><h2>ON THE GRASS 草地上的我們</h2></div>
+    <p class="sub">草地上的每個小朋友心情都不一樣。點一點他們，問問看心情！</p>
+    <div class="box">
+      <div class="scenebox" id="scenebox"><div id="sceneHolder"></div><div class="sbub" id="sbub"></div></div>
+      <div class="row"><button class="btn" id="findBtn">🔍 找找看</button><button class="btn green sm" id="askMode" style="display:none">👆 回到點點看</button><div class="findmsg" id="findMsg"></div></div>
+    </div>
+  </section>
+
+  <footer>Feelings 情緒 · 這個單元沒有聲音，請跟著老師一起念！</footer>
+</div>
+<div class="confetti" id="confetti"></div>
+
+<script>
+/* ===== Picture-book style art (original characters) ===== */
+const K = '#2B1D1A';
+const EMO = {
+  happy:     {bg:'#FFC400', en:'happy',     zh:'高興的', cue:'嘴巴笑開開，眼睛彎彎'},
+  sad:       {bg:'#2F80FF', en:'sad',       zh:'難過的', cue:'眉毛垂下來，嘴角往下'},
+  angry:     {bg:'#FF3B2F', en:'angry',     zh:'生氣的', cue:'眉毛皺起來，咬緊牙齒'},
+  tired:     {bg:'#9B5CFF', en:'tired',     zh:'累的',   cue:'眼睛快閉起來，打哈欠'},
+  surprised: {bg:'#FF8A00', en:'surprised', zh:'驚訝的', cue:'眼睛睜大，嘴巴變成 O'},
+  scared:    {bg:'#00B894', en:'scared',    zh:'害怕的', cue:'冒冷汗，嘴巴發抖'},
+};
+const EMO_IDS = Object.keys(EMO);
+const SKINS = ['#FFD3B0','#F2B98C','#D99566','#A9683F','#FFE0C7'];
+const HAIRS = ['#3A2418','#1F1410','#7A3E1C','#E0A030','#5A2C14'];
+const SHIRTS = ['#FF4FA3','#2F80FF','#FFC400','#00C46A','#FF6A00','#8A4DFF','#00B8D9','#FF3B2F'];
+const PRESET = {
+  happy:     {girl:true,  hair:'pigtails', skin:'#FFD3B0', hc:'#7A3E1C', shirt:'#FF4FA3', glasses:false},
+  sad:       {girl:false, hair:'short',    skin:'#F2B98C', hc:'#1F1410', shirt:'#00C46A', glasses:true},
+  angry:     {girl:true,  hair:'curly',    skin:'#A9683F', hc:'#1F1410', shirt:'#FFC400', glasses:false},
+  tired:     {girl:false, hair:'messy',    skin:'#FFE0C7', hc:'#E0A030', shirt:'#8A4DFF', glasses:false},
+  surprised: {girl:false, hair:'buzz',     skin:'#D99566', hc:'#3A2418', shirt:'#FF6A00', glasses:false},
+  scared:    {girl:true,  hair:'bob',      skin:'#FFD3B0', hc:'#3A2418', shirt:'#00B8D9', glasses:true},
+};
+function randomTraits(){
+  const girl = Math.random()<.5;
+  const pick = a => a[Math.floor(Math.random()*a.length)];
+  return {girl, hair: girl ? pick(['pigtails','bob','long','curly']) : pick(['short','buzz','messy','curly']),
+    skin: pick(SKINS), hc: pick(HAIRS), shirt: pick(SHIRTS), glasses: Math.random()<.3};
+}
+const S = `stroke="${K}" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"`;
+
+/* face in a 200x200 box, head centre (100,105) r62 */
+function face(em, t){
+  const sk=t.skin, hc=t.hc;
+  let back='', front='';
+  switch(t.hair){
+    case 'pigtails': back=`<circle cx="30" cy="104" r="24" fill="${hc}" ${S}/><circle cx="170" cy="104" r="24" fill="${hc}" ${S}/><rect x="44" y="94" width="10" height="18" rx="4" fill="#FFC400" ${S}/><rect x="146" y="94" width="10" height="18" rx="4" fill="#FFC400" ${S}/>`;
+      front=`<path d="M40 102 Q36 40 100 40 Q164 40 160 102 Q150 72 128 66 Q112 84 80 78 Q56 80 40 102 Z" fill="${hc}" ${S}/>`; break;
+    case 'bob': back=`<path d="M34 106 Q30 38 100 38 Q170 38 166 106 L168 150 Q150 160 136 150 L64 150 Q50 160 32 150 Z" fill="${hc}" ${S}/>`;
+      front=`<path d="M40 100 Q38 42 100 42 Q162 42 160 100 L160 84 Q120 82 100 66 Q80 82 40 84 Z" fill="${hc}" ${S}/>`; break;
+    case 'long': back=`<path d="M36 104 Q32 38 100 38 Q168 38 164 104 L172 190 L28 190 Z" fill="${hc}" ${S}/>`;
+      front=`<path d="M40 102 Q38 40 100 40 Q162 40 160 102 Q144 70 104 70 Q96 86 74 84 Q54 86 40 102 Z" fill="${hc}" ${S}/>`; break;
+    case 'curly': { const pts=[[50,62],[72,44],[100,38],[128,44],[150,62],[40,86],[160,86]];
+      back=pts.map(([x,y])=>`<circle cx="${x}" cy="${y}" r="24" fill="${hc}" ${S}/>`).join('');
+      front=`<path d="M46 92 Q60 64 100 62 Q140 64 154 92 Q130 80 100 82 Q70 80 46 92 Z" fill="${hc}"/>`; break; }
+    case 'buzz': front=`<path d="M42 96 Q42 44 100 44 Q158 44 158 96 Q132 70 100 70 Q68 70 42 96 Z" fill="${hc}" ${S}/>`; break;
+    case 'messy': front=`<path d="M40 98 L44 60 L58 70 L64 44 L80 60 L92 36 L104 58 L120 38 L128 60 L146 46 L148 70 L162 66 L160 98 Q140 76 100 76 Q60 76 40 98 Z" fill="${hc}" ${S}/>`; break;
+    default: front=`<path d="M40 98 Q38 42 100 40 Q162 42 160 98 Q150 66 116 66 Q104 78 84 72 Q58 72 40 98 Z" fill="${hc}" ${S}/>`;
+  }
+  const ears=`<circle cx="38" cy="112" r="12" fill="${sk}" ${S}/><circle cx="162" cy="112" r="12" fill="${sk}" ${S}/>`;
+  const head=`<circle cx="100" cy="105" r="62" fill="${sk}" ${S}/>`;
+  let f=''; const chk=(c='#FF5C93',o=.55,r=11)=>`<circle cx="62" cy="132" r="${r}" fill="${c}" opacity="${o}"/><circle cx="138" cy="132" r="${r}" fill="${c}" opacity="${o}"/>`;
+  switch(em){
+    case 'happy':
+      f=chk()+`<path d="M64 112 Q76 96 88 112 M112 112 Q124 96 136 112" fill="none" stroke="${K}" stroke-width="6" stroke-linecap="round"/>
+        <path d="M66 88 Q76 82 86 86 M114 86 Q124 82 134 88" fill="none" stroke="${K}" stroke-width="4" stroke-linecap="round"/>
+        <path d="M72 132 Q100 176 128 132 Z" fill="#7A1020" ${S}/><path d="M86 152 Q100 162 114 152 Q108 166 100 166 Q92 166 86 152 Z" fill="#FF5C7A"/>`; break;
+    case 'sad':
+      f=chk('#7FB0FF',.5)+`<circle cx="76" cy="114" r="6" fill="${K}"/><circle cx="124" cy="114" r="6" fill="${K}"/>
+        <path d="M62 98 L88 88 M138 98 L112 88" stroke="${K}" stroke-width="5" stroke-linecap="round"/>
+        <path d="M80 152 Q100 136 120 152" fill="none" stroke="${K}" stroke-width="5" stroke-linecap="round"/>
+        <path d="M70 124 Q64 138 70 142 Q78 140 74 124 Z" fill="#2FB8FF" stroke="${K}" stroke-width="2"/>`; break;
+    case 'angry':
+      f=chk('#FF2A1F',.6,13)+`<path d="M60 86 L90 100 M140 86 L110 100" stroke="${K}" stroke-width="8" stroke-linecap="round"/>
+        <circle cx="78" cy="112" r="6" fill="${K}"/><circle cx="122" cy="112" r="6" fill="${K}"/>
+        <rect x="78" y="136" width="44" height="18" rx="6" fill="#fff" ${S}/><path d="M78 145 H122 M89 136 V154 M100 136 V154 M111 136 V154" stroke="${K}" stroke-width="2"/>
+        <g fill="#fff" stroke="${K}" stroke-width="2.5"><path d="M24 48 q-8 -10 2 -16 q4 -10 14 -4 q10 -2 8 8 q8 6 -2 12 z"/><path d="M176 48 q8 -10 -2 -16 q-4 -10 -14 -4 q-10 -2 -8 8 q-8 6 2 12 z"/></g>`; break;
+    case 'tired':
+      f=chk('#C9A2FF',.5)+`<path d="M64 112 Q76 120 88 112 M112 112 Q124 120 136 112" fill="none" stroke="${K}" stroke-width="5" stroke-linecap="round"/>
+        <path d="M64 110 H88 M112 110 H136" stroke="${K}" stroke-width="5" stroke-linecap="round"/>
+        <path d="M66 122 Q76 128 86 122 M114 122 Q124 128 134 122" fill="none" stroke="#9B5CFF" stroke-width="3"/>
+        <path d="M66 96 L88 98 M112 98 L134 96" stroke="${K}" stroke-width="4" stroke-linecap="round"/>
+        <ellipse cx="100" cy="148" rx="13" ry="16" fill="#7A1020" ${S}/>
+        <text x="150" y="44" font-family="Bebas Neue, Impact, sans-serif" font-size="30" fill="#fff" stroke="${K}" stroke-width="1.5">Z</text><text x="170" y="24" font-family="Bebas Neue, Impact, sans-serif" font-size="22" fill="#fff" stroke="${K}" stroke-width="1.2">z</text>`; break;
+    case 'surprised':
+      f=chk()+`<circle cx="76" cy="110" r="14" fill="#fff" ${S}/><circle cx="124" cy="110" r="14" fill="#fff" ${S}/><circle cx="76" cy="111" r="6" fill="${K}"/><circle cx="124" cy="111" r="6" fill="${K}"/>
+        <path d="M60 84 Q74 70 90 82 M110 82 Q126 70 140 84" fill="none" stroke="${K}" stroke-width="5" stroke-linecap="round"/>
+        <ellipse cx="100" cy="148" rx="11" ry="14" fill="#7A1020" ${S}/>
+        <path d="M22 70 L34 78 M18 96 L32 96 M178 70 L166 78 M182 96 L168 96" stroke="${K}" stroke-width="4" stroke-linecap="round"/>`; break;
+    case 'scared':
+      f=chk('#9FE6CF',.5)+`<circle cx="76" cy="110" r="14" fill="#fff" ${S}/><circle cx="124" cy="110" r="14" fill="#fff" ${S}/><circle cx="76" cy="110" r="3.5" fill="${K}"/><circle cx="124" cy="110" r="3.5" fill="${K}"/>
+        <path d="M62 86 L88 80 M138 86 L112 80" stroke="${K}" stroke-width="5" stroke-linecap="round"/>
+        <path d="M74 148 q6.5 -8 13 0 q6.5 8 13 0 q6.5 -8 13 0 q6.5 8 13 0" fill="none" stroke="${K}" stroke-width="5" stroke-linecap="round"/>
+        <path d="M150 72 Q146 84 152 88 Q158 86 156 74 Z M160 92 Q157 101 161 104 Q166 102 164 93 Z" fill="#2FB8FF" stroke="${K}" stroke-width="2"/>
+        <path d="M20 100 q4 -6 0 -12 q-4 -6 0 -12 M180 100 q-4 -6 0 -12 q4 -6 0 -12" fill="none" stroke="${K}" stroke-width="3"/>`; break;
+  }
+  const glasses = t.glasses ? `<g fill="none" stroke="${K}" stroke-width="4"><circle cx="76" cy="111" r="20"/><circle cx="124" cy="111" r="20"/><path d="M96 109 Q100 104 104 109"/></g>` : '';
+  const nose = `<path d="M98 120 Q104 126 98 130" fill="none" stroke="${K}" stroke-width="3.5" stroke-linecap="round"/>`;
+  const band = t.hair==='bob' && t.girl ? `<path d="M46 74 Q100 30 154 74" fill="none" stroke="#FF4FA3" stroke-width="9" stroke-linecap="round"/>` : '';
+  return back+ears+head+front+band+nose+f+glasses;
+}
+
+/* shared filters: wobbly hand-drawn line + print grain */
+function artDefs(){
+  return `<filter id="wob" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="2.6"/></filter>
+  <filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="3" result="n"/><feColorMatrix type="matrix" values="0 0 0 0 0.15  0 0 0 0 0.1  0 0 0 0 0.08  0 0 0 0.55 -0.12"/><feComposite in2="SourceGraphic" operator="in"/></filter>`;
+}
+
+/* head card: solid saturated background + face + grain */
+function faceCard(em, t=PRESET[em], bg=EMO[em].bg){
+  return `<svg viewBox="0 0 200 200" class="art" aria-label="${EMO[em].en}">
+    <rect width="200" height="200" fill="${bg}"/>
+    <path d="M30 200 Q100 168 170 200 Z" fill="${t.shirt}" ${S}/>
+    <g filter="url(#wob)">${face(em,t)}</g>
+    <rect width="200" height="200" fill="${bg}" filter="url(#grain)" opacity=".6"/>
+  </svg>`;
+}
+
+/* full-body kid: feet at (0,0), head centre at (0,-184) */
+function kid(em, t, pose){
+  const sk=t.skin;
+  const legs = t.girl
+    ? `<rect x="-22" y="-66" width="15" height="58" rx="5" fill="${sk}" ${S}/><rect x="7" y="-66" width="15" height="58" rx="5" fill="${sk}" ${S}/>`
+    : `<rect x="-24" y="-72" width="19" height="64" rx="5" fill="#2340A0" ${S}/><rect x="5" y="-72" width="19" height="64" rx="5" fill="#2340A0" ${S}/>`;
+  const shoes = `<ellipse cx="-16" cy="-6" rx="16" ry="8" fill="${K}"/><ellipse cx="16" cy="-6" rx="16" ry="8" fill="${K}"/>`;
+  const torso = t.girl
+    ? `<path d="M-30 -138 Q0 -146 30 -138 L48 -58 L-48 -58 Z" fill="${t.shirt}" ${S}/>`
+    : `<path d="M-34 -138 Q0 -146 34 -138 L38 -68 L-38 -68 Z" fill="${t.shirt}" ${S}/>`;
+  const A = {
+    down:  [[-32,-130,-46,-98,-48,-74],[32,-130,46,-98,48,-74]],
+    up:    [[-32,-130,-52,-160,-66,-200],[32,-130,52,-160,66,-200]],
+    cross: [[-32,-128,-30,-104,16,-104],[32,-128,30,-108,-16,-110]],
+    face:  [[-32,-128,-54,-140,-42,-172],[32,-128,54,-140,42,-172]],
+    yawn:  [[-32,-128,-54,-160,-58,-206],[32,-128,40,-150,12,-162]],
+    point: [[-32,-130,-46,-98,-48,-74],[32,-130,60,-150,78,-178]],
+  }[pose];
+  const arms = A.map(([x1,y1,cx,cy,x2,y2])=>`<path d="M${x1} ${y1} Q${cx} ${cy} ${x2} ${y2}" fill="none" stroke="${K}" stroke-width="15" stroke-linecap="round"/><path d="M${x1} ${y1} Q${cx} ${cy} ${x2} ${y2}" fill="none" stroke="${sk}" stroke-width="9" stroke-linecap="round"/><circle cx="${x2}" cy="${y2}" r="9" fill="${sk}" ${S}/>`).join('')
+    + `<circle cx="-32" cy="-130" r="11" fill="${t.shirt}" ${S}/><circle cx="32" cy="-130" r="11" fill="${t.shirt}" ${S}/>`;
+  const front = pose==='cross' || pose==='yawn';
+  const tilt = em==='sad' ? 'rotate(10 0 -150)' : em==='tired' ? 'rotate(-8 0 -150)' : '';
+  const head = `<g transform="${tilt}"><rect x="-8" y="-148" width="16" height="14" fill="${sk}" ${S}/><g transform="translate(-77,-265) scale(0.77)">${face(em,t)}</g></g>`;
+  return front ? legs+shoes+torso+head+arms : legs+shoes+arms+torso+head;
+}
+
+/* the big grass scene: 1200 x 720 */
+const SCENE_KIDS = [
+  {em:'tired',     x:175, y:690, s:1.02, pose:'yawn',  t:{girl:false,hair:'messy',skin:'#FFE0C7',hc:'#E0A030',shirt:'#8A4DFF',glasses:false}},
+  {em:'happy',     x:360, y:535, jump:true, s:0.92, pose:'up',    t:{girl:true, hair:'pigtails',skin:'#D99566',hc:'#1F1410',shirt:'#FF4FA3',glasses:false}},
+  {em:'surprised', x:545, y:620, s:0.96, pose:'point', t:{girl:false,hair:'buzz',skin:'#A9683F',hc:'#1F1410',shirt:'#FF6A00',glasses:false}},
+  {em:'angry',     x:720, y:690, s:1.02, pose:'cross', t:{girl:true, hair:'curly',skin:'#F2B98C',hc:'#7A3E1C',shirt:'#FFC400',glasses:false}},
+  {em:'scared',    x:895, y:585, s:0.92, pose:'face',  t:{girl:true, hair:'bob',skin:'#FFD3B0',hc:'#3A2418',shirt:'#00B8D9',glasses:true}},
+  {em:'sad',       x:1065,y:680, s:1.0,  pose:'down',  t:{girl:false,hair:'short',skin:'#F2B98C',hc:'#3A2418',shirt:'#00C46A',glasses:false}},
+];
+function scene(){
+  const flowers = [[60,620],[260,700],[300,610],[470,700],[640,600],[820,700],[980,600],[1150,640],[1120,710],[420,650],[760,610],[30,700]]
+    .map(([x,y],i)=>`<g transform="translate(${x} ${y})"><path d="M0 0 V22" stroke="#0E8A3A" stroke-width="4"/>${[0,72,144,216,288].map(a=>`<circle cx="${(9*Math.cos(a*Math.PI/180)).toFixed(1)}" cy="${(9*Math.sin(a*Math.PI/180)).toFixed(1)}" r="7" fill="${['#FF4FA3','#FFC400','#FFFFFF','#FF6A00'][i%4]}" stroke="${K}" stroke-width="2"/>`).join('')}<circle r="5" fill="${['#FFC400','#FF3B2F','#FFC400','#FFFFFF'][i%4]}" stroke="${K}" stroke-width="2"/></g>`).join('');
+  const kids = SCENE_KIDS.map((k,i)=>`<g class="skid" data-i="${i}" transform="translate(${k.x} ${k.y}) scale(${k.s})"><ellipse cx="0" cy="${k.jump?32:0}" rx="${k.jump?34:46}" ry="${k.jump?7:10}" fill="#0A7A34" opacity=".35"/>${k.jump?`<path d="M-30 14 h-14 M-26 24 h-10 M30 14 h14 M26 24 h10" stroke="${K}" stroke-width="3" stroke-linecap="round"/>`:''}${kid(k.em,k.t,k.pose)}<rect x="-70" y="-260" width="140" height="262" fill="transparent"/></g>`).join('');
+  return `<svg viewBox="0 0 1200 720" class="scene" role="img" aria-label="kids on the grass">
+    <defs>${artDefs()}</defs>
+    <rect width="1200" height="720" fill="#2EB4FF"/>
+    <g filter="url(#wob)">
+      <g fill="#fff" stroke="${K}" stroke-width="3"><path d="M120 120 q-30 0 -26 -26 q2 -26 34 -22 q12 -26 44 -14 q30 -10 38 18 q30 4 24 30 q-2 16 -24 14 Z"/><path d="M560 80 q-22 0 -20 -20 q2 -20 26 -16 q10 -20 34 -10 q24 -8 30 14 q22 4 18 22 Z"/></g>
+      <circle cx="1060" cy="110" r="58" fill="#FFD000" stroke="${K}" stroke-width="3.5"/>
+      ${Array.from({length:12},(_,i)=>{const a=i*30*Math.PI/180;return `<path d="M${(1060+72*Math.cos(a)).toFixed(0)} ${(110+72*Math.sin(a)).toFixed(0)} L${(1060+96*Math.cos(a)).toFixed(0)} ${(110+96*Math.sin(a)).toFixed(0)}" stroke="#FFD000" stroke-width="8" stroke-linecap="round"/>`}).join('')}
+      <path d="M0 360 Q300 290 620 340 T1200 320 V720 H0 Z" fill="#22D16B" stroke="${K}" stroke-width="3.5"/>
+      <path d="M0 450 Q360 390 760 440 T1200 430 V720 H0 Z" fill="#00B856" stroke="${K}" stroke-width="3.5"/>
+      <rect x="66" y="250" width="34" height="200" rx="6" fill="#B5541C" stroke="${K}" stroke-width="3.5"/>
+      <g fill="#0BA34B" stroke="${K}" stroke-width="3.5"><circle cx="58" cy="252" r="60"/><circle cx="120" cy="230" r="70"/><circle cx="84" cy="170" r="66"/></g>
+      <g fill="#FF3B2F" stroke="${K}" stroke-width="2"><circle cx="60" cy="210" r="8"/><circle cx="130" cy="190" r="8"/><circle cx="100" cy="250" r="8"/><circle cx="150" cy="260" r="8"/></g>
+      ${flowers}
+      <g transform="translate(270 520)"><circle r="30" fill="#FF3B2F" stroke="${K}" stroke-width="3.5"/><path d="M-30 0 H30 M0 -30 Q14 0 0 30 M0 -30 Q-14 0 0 30" fill="none" stroke="#fff" stroke-width="4"/></g>
+      <g transform="translate(615 360)"><path d="M0 0 Q-24 -26 -30 -4 Q-20 12 0 0 Q24 -26 30 -4 Q20 12 0 0" fill="#FF4FA3" stroke="${K}" stroke-width="3"/><path d="M0 0 Q-16 22 -8 24 Q0 20 0 0 Q16 22 8 24 Q0 20 0 0" fill="#FFC400" stroke="${K}" stroke-width="3"/><path d="M0 -6 V10" stroke="${K}" stroke-width="4"/></g>
+      <path d="M915 330 q30 -40 60 -10 q20 30 50 0" fill="none" stroke="${K}" stroke-width="2.5" stroke-dasharray="6 7"/>
+      <g transform="translate(1035 316)"><ellipse rx="22" ry="16" fill="#FFC400" stroke="${K}" stroke-width="3"/><path d="M-6 -15 V15 M6 -15 V15" stroke="${K}" stroke-width="5"/><ellipse cx="-6" cy="-20" rx="10" ry="8" fill="#fff" opacity=".9" stroke="${K}" stroke-width="2"/><ellipse cx="8" cy="-22" rx="10" ry="8" fill="#fff" opacity=".9" stroke="${K}" stroke-width="2"/><path d="M22 0 L30 0" stroke="${K}" stroke-width="3"/></g>
+      <g transform="translate(1125 640) rotate(-20)"><path d="M0 -40 L28 0 L0 40 L-22 6 Z" fill="#FF6A00" stroke="${K}" stroke-width="3"/><path d="M0 -40 L0 40 M-22 6 L28 0" stroke="${K}" stroke-width="2.5"/><path d="M-6 10 L-12 22 M4 -6 L14 -12" stroke="#fff" stroke-width="4"/><path d="M0 40 q10 20 -6 34 q-14 12 2 24" fill="none" stroke="${K}" stroke-width="2.5"/></g>
+      ${kids}
+    </g>
+    <rect width="1200" height="720" fill="#888" filter="url(#grain)" opacity=".55" pointer-events="none"/>
+  </svg>`;
+}
+
+document.getElementById('artdefs').innerHTML = artDefs();
+const shuffle=a=>{ a=[...a]; for(let i=a.length-1;i>0;i--){const k=Math.floor(Math.random()*(i+1));[a[i],a[k]]=[a[k],a[i]];} return a; };
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+function confetti(){ const c=document.getElementById('confetti'), e=['⭐','🌟','🎉','✨','💖'];
+  for(let i=0;i<26;i++){ const s=document.createElement('i'); s.textContent=e[i%5]; s.style.left=Math.random()*100+'vw'; s.style.animationDelay=Math.random()*.6+'s'; c.appendChild(s); setTimeout(()=>s.remove(),2400);} }
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>document.getElementById(b.dataset.go).scrollIntoView({behavior:'smooth'}));
+document.getElementById('hfaces').innerHTML = EMO_IDS.map(e=>faceCard(e)).join('');
+
+/* PART 1 */
+const cardsEl=document.getElementById('cards');
+cardsEl.innerHTML = EMO_IDS.map(e=>`<div class="card" data-e="${e}">${faceCard(e)}<div class="en">${EMO[e].en}</div><div class="zh">${EMO[e].zh}</div><div class="cue">${EMO[e].cue}</div></div>`).join('');
+cardsEl.addEventListener('click',e=>{ const c=e.target.closest('.card'); if(!c) return; c.classList.add('show'); c.classList.remove('wig'); void c.offsetWidth; c.classList.add('wig'); });
+document.getElementById('hideEn').onclick=function(){ const on=cardsEl.classList.toggle('hideen'); cardsEl.querySelectorAll('.card').forEach(c=>c.classList.remove('show')); this.textContent=on?'👀 顯示英文':'🙈 藏起英文，考考自己'; };
+
+/* PART 2 */
+const GAMES=[{id:'face',e:'👀',t:'看臉選字',s:'看表情，選英文',c:'#2F80FF'},{id:'word',e:'🔤',t:'看字找臉',s:'看英文，找表情',c:'#FF8A00'},{id:'memory',e:'🃏',t:'翻牌配對',s:'表情配英文',c:'#FF4FA3'},{id:'spell',e:'✏️',t:'拼拼看',s:'把字母拼成單字',c:'#00B856'}];
+const ROUNDS=8, gmenu=document.getElementById('gmenu'), stage=document.getElementById('stage');
+gmenu.innerHTML=GAMES.map(g=>`<button class="gm" style="--c:${g.c}" data-g="${g.id}"><b>${g.e}</b>${g.t}<small>${g.s}</small></button>`).join('');
+let G={}, cur=null;
+gmenu.addEventListener('click',e=>{ const b=e.target.closest('.gm'); if(b) openGame(b.dataset.g); });
+function openGame(id){ cur=GAMES.find(g=>g.id===id); gmenu.querySelectorAll('.gm').forEach(b=>b.classList.toggle('on',b.dataset.g===id));
+  stage.innerHTML=`<div class="center" style="padding:34px 0"><div style="font-size:64px">${cur.e}</div><p class="big-q">${cur.t}：${cur.s}</p><button class="btn green" id="gStart">▶ 開始 START!</button></div>`;
+  document.getElementById('gStart').onclick=()=>{ G={q:0,score:0,last:null}; id==='memory'?memory():nextQ(); }; }
+const head=(g=G,total=ROUNDS)=>`<div class="game-top"><div class="qno">第 ${g.q} / ${total} 題</div><div class="stars">${'⭐'.repeat(g.score)}</div></div>`;
+function finish(el,score,total,again){ const msg=score>=total-1?'Excellent! 太厲害了！':score>=total*0.6?'Great job! 很棒喔！':'Good try! 再試一次會更好！';
+  el.innerHTML=`<div class="result"><div class="big">${'⭐'.repeat(score)||'💪'}</div><p class="big-q">你拿到 ${score} / ${total} 顆星！<br>${msg}</p><button class="btn green" data-again>🔁 再玩一次</button></div>`;
+  el.querySelector('[data-again]').onclick=again; if(score>=total*0.6) confetti(); }
+function newEm(g){ let e; do{ e=pick(EMO_IDS); }while(e===g.last); g.last=e; return e; }
+function nextQ(){ if(G.q>=ROUNDS) return finish(stage,G.score,ROUNDS,()=>{G={q:0,score:0,last:null};nextQ();});
+  G.q++; G.tried=false; G.lock=false; ({face:qFace,word:qWord,spell:qSpell})[cur.id](); }
+function right(btn){ G.lock=true; if(!G.tried) G.score++; if(btn) btn.classList.add('ok'); stage.querySelector('.stars').textContent='⭐'.repeat(G.score); setTimeout(nextQ,900); }
+function wrong(btn){ G.tried=true; btn.classList.remove('no'); void btn.offsetWidth; btn.classList.add('no'); }
+function qFace(){
+  const e=newEm(G); const opts=shuffle([e,...shuffle(EMO_IDS.filter(x=>x!==e)).slice(0,2)]);
+  stage.innerHTML=head()+`<div class="qface">${faceCard(e,randomTraits())}</div><p class="big-q center">他／她是什麼心情？</p>
+    <div class="opts">${opts.map(x=>`<button class="opt" data-e="${x}">${x}</button>`).join('')}</div>`;
+  stage.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{ if(G.lock) return; b.dataset.e===e?right(b):wrong(b); });
+}
+function qWord(){
+  const e=newEm(G); const opts=shuffle([e,...shuffle(EMO_IDS.filter(x=>x!==e)).slice(0,3)]);
+  stage.innerHTML=head()+`<div class="center"><div class="bigword">${e}</div><p class="big-q">哪一個小朋友是 ${e}？</p></div>
+    <div class="opts four">${opts.map(x=>`<button class="opt" data-e="${x}">${faceCard(x,randomTraits())}</button>`).join('')}</div>`;
+  stage.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{ if(G.lock) return; b.dataset.e===e?right(b):wrong(b); });
+}
+function qSpell(){
+  const e=newEm(G); G.word=e; G.pos=0;
+  const extra=shuffle('bcfghklmnoprw'.split('').filter(c=>!e.includes(c))).slice(0,2);
+  const tiles=shuffle([...e.split(''),...extra]);
+  stage.innerHTML=head()+`<div class="qface">${faceCard(e,randomTraits())}</div><p class="big-q center">${EMO[e].zh}　<button class="btn sm" id="hint">💡 提示</button></p>
+    <div class="slots">${e.split('').map(()=>'<div class="slot"></div>').join('')}</div>
+    <div class="letters">${tiles.map(c=>`<button class="letter" data-ch="${c}">${c}</button>`).join('')}</div>`;
+  document.getElementById('hint').onclick=()=>{ G.tried=true; const b=[...stage.querySelectorAll('.letter:not(:disabled)')].find(x=>x.dataset.ch===G.word[G.pos]); if(b){ b.style.outline='4px solid #00B856'; setTimeout(()=>b.style.outline='',1200);} };
+  stage.querySelectorAll('.letter').forEach(b=>b.onclick=()=>{ if(G.lock) return;
+    if(b.dataset.ch===G.word[G.pos]){ b.disabled=true; const s=stage.querySelectorAll('.slot')[G.pos]; s.textContent=b.dataset.ch; s.classList.add('fill'); G.pos++; if(G.pos>=G.word.length) right(null); }
+    else wrong(b); });
+}
+function memory(){
+  const cards=shuffle([...EMO_IDS.map(e=>({e,t:'p'})),...EMO_IDS.map(e=>({e,t:'w'}))]);
+  G={open:[],matched:0,moves:0,lock:false};
+  stage.innerHTML=`<div class="game-top"><div class="qno" id="mInfo">翻兩張牌，把表情和英文配成一對！</div><button class="btn sm" id="mRe">🔁 重新洗牌</button></div>
+    <div class="memory">${cards.map(c=>`<button class="mcard" data-e="${c.e}"><div class="inner"><div class="face back">?</div><div class="face front">${c.t==='p'?faceCard(c.e,randomTraits()):`<span class="w">${c.e}</span>`}</div></div></button>`).join('')}</div>`;
+  document.getElementById('mRe').onclick=memory;
+  stage.querySelectorAll('.mcard').forEach(b=>b.onclick=()=>{ if(G.lock||b.classList.contains('flip')) return; b.classList.add('flip'); G.open.push(b);
+    if(G.open.length===2){ G.moves++; G.lock=true; const [p,q]=G.open;
+      setTimeout(()=>{ if(p.dataset.e===q.dataset.e){ p.classList.add('done'); q.classList.add('done'); G.matched++;
+          if(G.matched===6){ confetti(); document.getElementById('mInfo').textContent=`🎉 全部配對成功！翻了 ${G.moves} 次`; } }
+        else { p.classList.remove('flip'); q.classList.remove('flip'); }
+        G.open=[]; G.lock=false; if(G.matched<6) document.getElementById('mInfo').textContent=`配對 ${G.matched} / 6　·　翻了 ${G.moves} 次`; },900); } });
+}
+openGame('face');
+
+/* PART 3 */
+document.getElementById('rule').innerHTML=`
+  <div class="yes">${faceCard('happy')}<div class="q">Are you <span class="hl">happy</span>?</div><div class="zh2">你高興嗎？</div><div class="a y">Yes, I am. 👍</div><div class="zh2">是的，我很高興。</div></div>
+  <div class="no">${faceCard('sad')}<div class="q">Are you <span class="hl">happy</span>?</div><div class="zh2">你高興嗎？</div><div class="a n">No, I'm not. 👎</div><div class="zh2">不，我不高興。（I'm sad. 我很難過。）</div></div>`;
+const KIDS = EMO_IDS.map(e=>({e,t:PRESET[e]}));
+let askKid=0, askWord='happy';
+const kidsEl=document.getElementById('kids'), chipsEl=document.getElementById('chips');
+kidsEl.innerHTML=KIDS.map((k,i)=>`<button data-i="${i}">${faceCard(k.e,k.t)}</button>`).join('');
+chipsEl.innerHTML=EMO_IDS.map(e=>`<button class="chip" data-e="${e}">${e}</button>`).join('');
+function drawAsk(){
+  kidsEl.querySelectorAll('button').forEach(b=>b.classList.toggle('on',+b.dataset.i===askKid));
+  chipsEl.querySelectorAll('.chip').forEach(b=>b.classList.toggle('on',b.dataset.e===askWord));
+  const k=KIDS[askKid], yes=k.e===askWord;
+  document.getElementById('askFace').innerHTML=faceCard(k.e,k.t);
+  document.getElementById('askTalk').innerHTML=`<div class="bubble me"><div class="q" style="margin:0">🙋 Are you <span class="hl">${askWord}</span>?</div><div class="zh2">你${EMO[askWord].zh.replace('的','')}嗎？</div></div>
+    <div class="bubble">${yes?`<div class="a y">Yes, I am!</div><div class="zh2">是的，我很${EMO[k.e].zh.replace('的','')}。</div>`
+      :`<div class="a n">No, I'm not.</div><div class="a" style="font-size:22px">I'm <span class="hl">${k.e}</span>.</div><div class="zh2">不是，我是${EMO[k.e].zh.replace('的','')}。</div>`}</div>`;
+}
+kidsEl.addEventListener('click',e=>{ const b=e.target.closest('button'); if(b){ askKid=+b.dataset.i; drawAsk(); } });
+chipsEl.addEventListener('click',e=>{ const b=e.target.closest('.chip'); if(b){ askWord=b.dataset.e; drawAsk(); } });
+drawAsk();
+
+const ynEl=document.getElementById('yn'); let Y={}; const YR=10;
+function ynIntro(){ ynEl.innerHTML=`<div class="center" style="padding:30px 0"><p class="big-q">看小朋友的表情，幫他／她回答：Yes, I am. 還是 No, I'm not.？</p><button class="btn green" id="ynStart">▶ 開始 START!</button></div>`;
+  document.getElementById('ynStart').onclick=()=>{ Y={q:0,score:0,last:null}; ynNext(); }; }
+function ynNext(){
+  if(Y.q>=YR) return finish(ynEl,Y.score,YR,()=>{Y={q:0,score:0,last:null};ynNext();});
+  Y.q++; Y.lock=false; Y.tried=false;
+  const e=newEm(Y), ask = Math.random()<.5 ? e : pick(EMO_IDS.filter(x=>x!==e)); const yes=ask===e;
+  ynEl.innerHTML=head(Y,YR)+`<div class="qface">${faceCard(e,randomTraits())}</div>
+    <p class="big-q center">🙋 Are you <span class="hl">${ask}</span>?</p>
+    <div class="yn"><button class="opt" data-y="1">👍 Yes, I am.</button><button class="opt" data-y="0">👎 No, I'm not.</button></div>
+    <p class="center hint" id="ynfb" style="min-height:26px;margin-top:10px"></p>`;
+  ynEl.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{ if(Y.lock) return;
+    if((b.dataset.y==='1')===yes){ Y.lock=true; if(!Y.tried) Y.score++; b.classList.add('ok'); ynEl.querySelector('.stars').textContent='⭐'.repeat(Y.score);
+      document.getElementById('ynfb').innerHTML = yes ? `✅ Yes, I am. 我是${EMO[e].zh.replace('的','')}。` : `✅ No, I'm not. <b>I'm ${e}.</b>（我是${EMO[e].zh.replace('的','')}。）`;
+      setTimeout(ynNext,1300); }
+    else { Y.tried=true; b.classList.remove('no'); void b.offsetWidth; b.classList.add('no'); document.getElementById('ynfb').textContent='再看看他／她的表情！'; } });
+}
+ynIntro();
+
+/* PART 4 */
+document.getElementById('sceneHolder').innerHTML=scene();
+const sbub=document.getElementById('sbub'), sbox=document.getElementById('scenebox'), findMsg=document.getElementById('findMsg');
+let findMode=false, findTarget=null, findScore=0;
+function bubbleAt(g,html){ const r=g.getBoundingClientRect(), br=sbox.getBoundingClientRect();
+  let x=r.left+r.width/2-br.left; x=Math.max(90,Math.min(br.width-90,x)); sbub.style.left=x+'px'; sbub.style.top=Math.max(70,r.top-br.top+6)+'px';
+  sbub.innerHTML=html; sbub.classList.add('show'); clearTimeout(bubbleAt.t); bubbleAt.t=setTimeout(()=>sbub.classList.remove('show'),3200); }
+sbox.addEventListener('click',e=>{ const g=e.target.closest('.skid'); if(!g) return; const k=SCENE_KIDS[+g.dataset.i];
+  if(!findMode){ const he = k.t.girl?'She':'He';
+    bubbleAt(g,`Are you ${k.em}?<br><span style="color:#007A35">Yes, I am!</span><small>${he==='She'?'她':'他'}是${EMO[k.em].zh.replace('的','')}的。</small>`); return; }
+  if(k.em===findTarget){ findScore++; bubbleAt(g,`<span style="color:#007A35">Yes! I'm ${k.em}.</span>`); findMsg.textContent=`🎉 答對了！ ${'⭐'.repeat(findScore)}`; setTimeout(nextFind,1500); }
+  else { bubbleAt(g,`<span style="color:#D21E12">No, I'm not ${findTarget}.</span><small>I'm ${k.em}.</small>`); }
+});
+function nextFind(){ let t; do{ t=pick(EMO_IDS); }while(t===findTarget); findTarget=t; findMsg.innerHTML=`誰是 <span class="hl">${t}</span>（${EMO[t].zh}）？點出來！ ${'⭐'.repeat(findScore)}`; }
+document.getElementById('findBtn').onclick=()=>{ findMode=true; findScore=0; findTarget=null; nextFind(); document.getElementById('askMode').style.display=''; };
+document.getElementById('askMode').onclick=()=>{ findMode=false; findMsg.textContent=''; document.getElementById('askMode').style.display='none'; };
+</script>
+</body>
+</html>
